@@ -1,0 +1,256 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untitled Document</title>
+<link href="css/bootstrap-5.3.8.css" rel="stylesheet" type="text/css">
+	<style type="text/css">
+body,td,th {
+	color: #FFFFFF;
+}
+body {
+	background-color: #000000;
+	background-image: url(images/Black.png);
+}
+		.navbar {
+		    background-color: #c67C00 !important;
+		    background-image: none;
+		    width: 100%
+	        padding: 15px 0;
+		}
+		.nav-link {
+			color: #000000;
+			font-weight: normal;
+			transition: color 0.3s ease;
+			text-decoration: none;
+			background-color: #c67C00;
+			padding: 5PX 10PX;
+		}
+		.nav-link:hover {
+			color: #FFFFFF;
+			font-weight: bold;
+			background-color: #c67C00;
+		}
+.navbar-brand img {
+    background: black; /* Your black background */
+    padding: 10px;
+    border-radius: 0 0 50% 50%; /* Makes the bottom rounded */
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    margin-top: -10px; /* Pulls it up slightly */
+    transition: transform 0.3s;
+}
+
+.navbar-brand img:hover {
+    transform: scale(1.1); /* Adds a subtle grow effect when hovered */
+}
+
+
+</style>
+<script type="text/javascript">
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+</script>
+</head>
+
+<body>
+	
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm py-3 sticky-top">
+  <div class="container-fluid px-4">
+    
+    <!-- 1. LOGO: Far Left -->
+    <a class="navbar-brand d-flex align-items-center" href="website.html">
+      <img src="images/logo.png" width="120" height="auto" alt="Logo" style="background: black; padding: 10px; border-radius: 8px;">
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- 2. LINKS & ICONS CONTAINER -->
+    <div class="collapse navbar-collapse" id="navContent">
+      
+      <!-- 'me-auto' pushes the links to the left and pushes the icons to the right -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-uppercase fw-bold" style="gap: 30px; letter-spacing: 1px; padding-left: 20px;">
+        <li class="nav-item"><a class="nav-link" href="website.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about page.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop page.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="cafe page.html">Cafe</a></li>
+        <li class="nav-item"><a class="nav-link" href="bookings page.html">Bookings</a></li>
+      </ul>
+
+      <!-- 3. ICONS: Stay on the Far Right -->
+      <div class="d-flex align-items-center gap-4">
+        <a href="favourites page.html" class="text-danger" title="Favourites">
+          <svg xmlns="http://www.w3.org" width="24" height="24" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+            <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15"/>
+          </svg>
+        </a>
+        <a href="cart page.html" class="text-dark" title="Cart">
+          <svg xmlns="http://www.w3.org" width="24" height="24" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+
+
+<script src="js/popper-2.11.8.min.js"></script>
+<script src="js/bootstrap-5.3.8.js"></script>
+   
+             <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #ffffff; 
+            color: #000000; 
+            margin: 0;
+            padding: 20px;
+        }
+        .container { 
+            max-width: 450px; 
+            margin: 40px auto; 
+            padding: 30px; 
+            border: 2px solid #000000; 
+            border-radius: 8px; 
+        }
+        h2 { 
+            text-align: center; 
+            color: #c67c00; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+        }
+        label { 
+            font-weight: bold; 
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type=text], input[type=email] { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 0 0 20px 0; 
+            border: 1px solid #000000; 
+            box-sizing: border-box; 
+        }
+        input[type=submit] { 
+            background-color: #c67c00; 
+            color: #000000; 
+            padding: 15px; 
+            border: none; 
+            font-weight: bold;
+            width: 100%; 
+            cursor: pointer; 
+            transition: 0.3s;
+        }
+        input[type=submit]:hover { 
+            background-color: #000000; 
+            color: #c67c00; 
+        }
+        /* Social Media Section */
+        .social-links {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+        }
+        .social-links p {
+			color: #FFFFFF;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        .btn-social {
+            display: inline-block;
+            text-decoration: none;
+            color: #C67C00;
+            border: 1px solid #000000;
+            padding: 8px 15px;
+            margin: 5px;
+            font-size: 0.85em;
+            transition: 0.3s;
+        }
+        .btn-social:hover {
+            background-color: #000000;
+            border-color: #c67c00;
+        }
+				
+    </style>
+<body>
+
+<div class="container">
+    <h2>Contact Us :</h2>
+    <form action="#" method="POST">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <input type="submit" value="SEND ENQUIRY">
+    </form>
+
+    <div class="social-links">
+        <p>FIND CLAYHILL VINEYARD ON:</p>
+        <a href="https://www.facebook.com/ClayhillVineyard/" target="_blank" class="btn-social">FACEBOOK</a>
+        <a href="https://www.tripadvisor.co.uk/Restaurant_Review-g503775-d21261017-Reviews-Clayhill_Vineyard-Chelmsford_Essex_England.html" target="_blank" class="btn-social">TRIPADVISOR</a>
+    </div>
+	</div>
+	
+    <footer class="text-white pt-5 pb-4 mt-5 shadow-lg" style="background-color: #c67c00;">
+        <div class="container-fluid"> <!-- Use container-fluid so it stretches -->
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 col-lg-3 mx-auto mt-3">
+                    <h6 class="text-uppercase mb-4 fw-bold border-bottom border-white pb-2">Opening Times</h6>
+                    <p class="small mb-1">Fri, Sat, Sun & Mon</p>
+                    <p class="fs-5 fw-bold">10:00 AM – 4:00 PM</p>
+                    <p class="small opacity-75 mt-2">Closed: Tue, Wed, Thu</p>
+                </div>
+                <div class="col-md-3 col-lg-2 mx-auto mt-3">
+                <h6 class="text-uppercase mb-4 fw-bold border-bottom border-white pb-2" style="letter-spacing: 2px;">Support</h6>
+                <p><a href="help page.html" class="text-white text-decoration-none small hover-link">Help Feed (FAQ)</a></p>
+                <p><a href="reviews page.html" class="text-white text-decoration-none small hover-link">Reviews</a></p>
+                <p><a href="contact page.html" class="text-white text-decoration-none small hover-link">Contact Us</a></p>
+            </div>
+                <div class="col-md-4 col-lg-3 mx-auto mt-3">
+                    <h6 class="text-uppercase mb-4 fw-bold border-bottom border-white pb-2">Visit Us</h6>
+                    <p class="small mb-1">Clayhill Vineyard, CM3 6HF</p>
+					 <p class="small">Latchingdon, Chelmsford CM3 6HF</p>
+                </div>
+            </div>
+            <hr class="mb-4 mt-4 bg-white opacity-25">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="small opacity-75">© 2026 Clayhill Vineyard | All Rights Reserved</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+</html>

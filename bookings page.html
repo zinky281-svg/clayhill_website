@@ -1,0 +1,706 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untitled Document</title>
+<link href="css/bootstrap-5.3.8.css" rel="stylesheet" type="text/css">
+	<style type="text/css">
+body,td,th {
+	color: #FFFFFF;
+}
+body {
+	background-color: #000000;
+	background-image: url(images/Black.png);
+}
+		.navbar {
+		    background-color: #c67c00 !important;
+		    background-image: none;
+		    width: 100%
+	        padding: 15px 0;
+		}
+		.nav-link {
+			color: #000000;
+			font-weight: normal;
+			transition: color 0.3s ease;
+			text-decoration: none;
+			background-color: #c67c00;
+			padding: 5PX 10PX;
+		}
+		.nav-link:hover {
+			color: #FFFFFF;
+			font-weight: bold;
+			background-color: #c67c00;
+		}
+.search-container 
+	{display: flex;
+	 width: 100%;
+	 max-width: none;
+	 margin: auto;
+	}
+	.search-input {
+		flex-grow: 1;
+		padding: 12px 20px;
+		font-size: 14px;
+		border: 2px solid #000000;
+		border-radius: 25px 0 0 25px;
+		outline: none;
+	}	
+	.search-button {
+		padding: 12px 25px;
+		background-color: #000000;
+		color: #A67C00;
+		border: #A67C00;
+		border-radius 0 25px 25px 0;
+		cursor: pointer;
+		font-weight: bold
+	}
+	.search-button:hover {
+		background-color: #000000;
+	}
+		.product-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 20px;
+			padding: 20px;
+		}
+		@media (max-width: 768px) {
+			.product-grid {
+				grid-template-columns: (2, 1fr);
+			}
+		}
+		@media (max-width: 480px) {
+			.product-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+		.product-card {
+			position: relative;
+			width: 300px;
+			border: 1px solid #000000;
+			padding: 15px;
+			text-align: center;
+			background-color: 
+		}
+		.heart-icon {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			cursor: pointer;
+			color: #AFAFAF;
+			transition: color 0.3s;
+		}
+		.heart-icon.active {
+			color: #B70000;
+		}
+		.cart-btn.added {
+			background-color: #CB9700;
+			color: white;
+		}
+		.btn-group {
+    display: flex;
+    width: 100%;
+}
+.btn-group .btn {
+    flex: 1; 
+}
+		.btn-group .btn {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    font-family: 'Your Font', sans-serif !important;
+    font-size: 15px;
+}
+
+.btn-group .btn {
+    transition: all 0.3s ease;
+}
+.btn-group .btn:hover {
+    background-color: #694e00 !important; 
+    color: #ffffff !important;            
+    font-weight: bold;                   
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+		.image-text {
+			display: flex;
+			align-items: center;
+			gap: 15px;
+		}
+		.image-text img {
+			width: 120px;
+			height: auto;
+		}
+		.cart-container {
+max-width: 900px;
+margin: 50px auto;
+background: #a67c00;
+padding: 30px;
+border-radius: 12px;
+}
+
+h2 {
+margin-bottom: 30px;
+}
+
+.cart-item {
+display: flex;
+align-items: center;
+justify-content: space-between;
+border-bottom: 1px solid #ddd;
+padding: 20px 0;
+}
+
+.cart-item img {
+width: 100px;
+border-radius: 10px;
+}
+
+.item-info {
+flex: 2;
+margin-left: 20px;
+}
+
+.quantity {
+flex: 1;
+}
+
+.quantity input {
+width: 60px;
+padding: 6px;
+text-align: center;
+}
+
+.price {
+flex: 1;
+font-weight: bold;
+text-align: right;
+}
+
+.remove-btn {
+background: none;
+border: none;
+font-size: 18px;
+cursor: pointer;
+color: #999;
+margin-left: 15px;
+}
+
+.remove-btn:hover {
+color: red;
+}
+
+.cart-total {
+text-align: right;
+margin-top: 30px;
+font-size: 20px;
+}
+
+.checkout-btn {
+background: black;
+color: white;
+border: none;
+padding: 15px 35px;
+border-radius: 8px;
+cursor: pointer;
+margin-top: 20px;
+}
+		.calendar-day {
+    height: 100px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #444;
+}
+.calendar-day:hover:not(.booked) {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+.booked {
+    background-color: #333 !important;
+    color: #666 !important;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+.selected {
+    border: 3px solid #ffc107 !important;
+    background-color: #444 !important;
+}
+
+.btn-check {
+    display: none;
+}
+
+.day-box {
+    cursor: pointer;
+    display: block;
+    border: 1px solid transparent;
+    transition: 0.2s;
+    color: white;
+}
+
+.day-box:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-check:checked + .day-box {
+    background-color: #ffc107 !important; 
+    color: #000 !important;
+    font-weight: bold;
+}
+
+.btn-check:disabled + .day-box {
+    background-color: rgba(255, 255, 255, 0.05); 
+    color: rgba(255, 255, 255, 0.2);            
+    cursor: not-allowed;                       
+    text-decoration: line-through;             
+}
+
+.btn-check:disabled + .day-box:hover {
+    background-color: #;
+}
+.navbar-nav .nav-link.active {
+    color: #ffffff !important;   /* Makes the text white */
+    font-weight: 800 !important; /* Makes it extra bold */
+    background-color: transparent !important;
+		}
+</style>
+<script type="text/javascript">
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+</script>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm py-3 sticky-top">
+  <div class="container-fluid px-4">
+    
+    <!-- 1. LOGO: Far Left -->
+    <a class="navbar-brand d-flex align-items-center" href="website.html">
+      <img src="images/logo.png" width="120" height="auto" alt="Logo" style="background: black; padding: 10px; border-radius: 8px;">
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- 2. LINKS & ICONS CONTAINER -->
+    <div class="collapse navbar-collapse" id="navContent">
+      
+      <!-- 'me-auto' pushes the links to the left and pushes the icons to the right -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-uppercase fw-bold" style="gap: 30px; letter-spacing: 1px; padding-left: 20px;">
+        <li class="nav-item"><a class="nav-link" href="website.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about page.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop page.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="cafe page.html">Cafe</a></li>
+        <li class="nav-item"><a class="nav-link active" href="bookings page.html">Bookings</a></li>
+      </ul>
+
+      <!-- 3. ICONS: Stay on the Far Right -->
+      <div class="d-flex align-items-center gap-4">
+        <a href="favourites page.html" class="text-danger" title="Favourites">
+          <svg xmlns="http://www.w3.org" width="24" height="24" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+            <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15"/>
+          </svg>
+        </a>
+        <a href="cart page.html" class="text-dark" title="Cart">
+          <svg xmlns="http://www.w3.org" width="24" height="24" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+<h6>&nbsp;</h6>
+<div class="container mt-5 text-white bg-black p-4 rounded-4">
+    <!-- 1. Header with Month/Year and Buttons -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0" style="color: #ffffff;">Bookings</h2>
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm border-secondary text-white" onclick="changeMonth(-1)">&lt;</button>
+            <h5 id="monthDisplay" class="fw-bold mb-0" style="min-width: 120px; text-align: center;"></h5>
+            <button class="btn btn-sm border-secondary text-white" onclick="changeMonth(1)">&gt;</button>
+        </div>
+    </div>
+
+    <!-- 2. Weekday Labels -->
+    <div class="row g-1 text-center fw-bold mb-2" style="color: #c67c00; font-size: 0.8rem;">
+        <div class="col">Mon</div><div class="col">Tue</div><div class="col">Wed</div>
+        <div class="col">Thu</div><div class="col">Fri</div><div class="col">Sat</div>
+        <div class="col">Sun</div>
+    </div>
+
+    <!-- 3. The Grid (Injected by JS) -->
+    <div id="calendarGrid" class="row row-cols-7 g-2 text-center"></div>
+</div>
+
+<style>
+    .day-box {
+        cursor: pointer;
+        background-color: #1a1a1a;
+        color: white;
+        border: 1px solid #333;
+        font-size: 0.9rem;
+    }
+    .day-box:hover { border-color: #c67c00; }
+    .btn-check:checked + .day-box {
+        background-color: #FCC404 !important;
+        color: black !important;
+        font-weight: bold;
+    } 
+	.btn-check:disabled + .day-box {
+        cursor: not-allowed;
+        background-color: #333 !important; /* Almost pure black */
+        color: #B1B1B1 !important;               /* Dark grey text */
+        border: 1px solid #222 !important;    /* Very faint border */
+        opacity: 1;                           /* Removes the previous 'faded' look */
+    }
+	.btn-check:checked + .day-box {
+    background-color: #fcc404 !important;
+    color: white !important;
+    border: 1px solid #c67c00;
+}
+.day-box { cursor: pointer; display: block; padding: 8px; transition: 0.2s; }
+.day-box:hover:not(.opacity-25) { background-color: rgba(198, 124, 0, 0.2); }
+</style>
+
+<div class="mt-5 p-4 bg-dark border border-secondary rounded-4 text-white">
+    <!-- Header Section -->
+    <h4 id="display-date" style="color: #c67c00;">Confirmation</h4>
+    <h6 class="mb-4 opacity-75">Please select your services and fill in your details</h6>
+
+    <!-- 1. CHECKLIST SECTION -->
+    <div class="mb-4 p-3 bg-secondary bg-opacity-25 rounded-3">
+        <div class="form-check mb-2">
+            <input class="form-check-input booking-opt" type="checkbox" value="50" id="tour" data-name="Tour">
+            <label class="form-check-label" for="tour">Tour - £50</label>
+        </div>
+        <div class="form-check mb-2">
+            <input class="form-check-input booking-opt" type="checkbox" value="30" id="wine" data-name="Wine Tasting">
+            <label class="form-check-label" for="wine">Wine Tasting - £30</label>
+        </div>
+        <div class="form-check mb-0">
+            <input class="form-check-input booking-opt" type="checkbox" value="100" id="room" data-name="Room">
+            <label class="form-check-label" for="room">Room booking - £100</label>
+        </div>
+    </div>
+
+    <!-- 2. FORM SECTION -->
+    <div class="row g-3">
+        <div class="col-12">
+            <label class="form-label small opacity-75">Full Name</label>
+            <input type="text" class="form-control bg-secondary text-white border-0" placeholder="Name Surname">
+        </div>
+        
+        <div class="col-md-6">
+            <label class="form-label small opacity-75">Email Address</label>
+            <input type="email" class="form-control bg-secondary text-white border-0" placeholder="name@example.com">
+        </div>
+        
+        <div class="col-md-6">
+            <label class="form-label small opacity-75">Phone Number</label>
+            <input type="tel" class="form-control bg-secondary text-white border-0" placeholder="+44 1234 56789">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label small opacity-75">Select Time</label>
+            <select class="form-select bg-secondary text-white border-0">
+                <option selected disabled>Choose time...</option>
+                <option>10:00 AM</option>
+                <option>11:30 AM</option>
+                <option>01:00 PM</option>
+                <option>02:30 PM</option>
+            </select>
+        </div>
+        
+        <div class="col-md-6">
+            <label class="form-label small opacity-75">Visitors</label>
+            <select class="form-select bg-secondary text-white border-0">
+                <option value="1">1 Person</option>
+                <option value="2">2 People</option>
+                <option value="3">3 People</option>
+                <option value="4+">4+ People</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- 3. BUTTON SECTION -->
+    <div class="mt-4">
+        <button id="openCheckout" class="btn btn-warning w-100 fw-bold py-2 rounded-3 text-uppercase" style="background-color: #c67c00; color: white;">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- The Modal Structure -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+
+    <!-- SECTION 1: The Checkout Form -->
+    <div id="checkoutFormSection">
+      <h2 style="color: #c67c00;">Secure Checkout</h2>
+      <form id="payment-form">
+        <label>Full Name</label>
+        <input type="text" placeholder="John Doe" id="cardName" required>
+        
+        <label>Card Number (16 digits)</label>
+        <input type="text" placeholder="0000 0000 0000 0000" id="cardNumber" required>
+        
+		 <label class="form-label small opacity-75">Order Summary</label>
+<input type="text" id="orderSummaryDisplay" class="form-control bg-secondary text-white border-0" placeholder="No services selected" readonly>
+
+
+
+        <!-- Error Message (Hidden by default) -->
+        <p id="errorMessage" style="color: #c67c00; font-weight: bold; display: none; margin-bottom: 10px;">
+          ⚠ Error: Invalid account number. Please check and try again.
+        </p>
+        
+        <button type="submit" class="submit-btn">Pay Now</button>
+      </form>
+    </div>
+
+    <!-- SECTION 2: Success Message -->
+    <div id="successMessage" style="display: none; text-align: center; padding: 20px;">
+      <div style="font-size: 50px; color: #c67c00;">✔</div>
+      <h2 style="color: #c67c00;">Payment Successful!</h2>
+      <p>Thank you for your purchase.</p>
+      <button class="submit-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .modal {
+    display: none; position: fixed; z-index: 1000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6); font-family: sans-serif;
+  }
+  .modal-content {
+    background-color: #fff; margin: 10% auto; padding: 30px;
+    width: 90%; max-width: 400px; border-radius: 10px;
+    border-top: 8px solid #c67c00; position: relative;
+  }
+  .main-checkout-btn, .submit-btn {
+    background-color: #c67c00; color: white; padding: 12px 20px;
+    border: none; border-radius: 5px; cursor: pointer;
+    font-weight: bold; width: 100%; margin-top: 10px;
+  }
+  input[type="text"] {
+    width: 100%; padding: 10px; margin: 10px 0 15px 0;
+    border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;
+  }
+  .close-btn { position: absolute; right: 15px; top: 10px; font-size: 24px; cursor: pointer; color: #888; }
+</style>
+
+<script>
+ let currentViewDate = new Date();
+    const bookedDates = ["2026-04-05", "2026-04-06", "2026-04-15", "2026-04-23",];
+
+    // 1. RENDER CALENDAR (Updated with onchange and data-date)
+    function renderCalendar() {
+        const grid = document.getElementById('calendarGrid');
+        const monthLabel = document.getElementById('monthDisplay');
+        grid.innerHTML = ''; 
+
+        const year = currentViewDate.getFullYear();
+        const month = currentViewDate.getMonth();
+        monthLabel.innerText = currentViewDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+
+        let firstDay = new Date(year, month, 1).getDay();
+        let offset = firstDay === 0 ? 6 : firstDay - 1; 
+
+        for (let i = 0; i < offset; i++) {
+            grid.innerHTML += '<div class="col"></div>';
+        }
+
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const isBooked = bookedDates.includes(dateString);
+            const isDisabled = isBooked ? 'disabled' : '';
+            const opacityClass = isBooked ? 'opacity-25' : '';
+
+            // ADDED: onchange="updateSummary()" and data-date
+            grid.innerHTML += `
+                <div class="col">
+                    <input type="radio" name="booking-day" id="day${day}" 
+                           class="btn-check" ${isDisabled} 
+                           onchange="updateSummary()" 
+                           data-date="${dateString}">
+                    <label class="day-box w-100 rounded-3 ${opacityClass}" for="day${day}">${day}</label>
+                </div>`;
+        }
+    }
+
+    function changeMonth(step) {
+        currentViewDate.setMonth(currentViewDate.getMonth() + step);
+        renderCalendar();
+    }
+
+    // 2. UPDATE SUMMARY (Updated to target your specific HTML IDs)
+    function updateSummary() {
+        let selectedServices = [];
+        let total = 0;
+        let selectedFullDate = "";
+
+        // Get Services
+        const checkboxes = document.querySelectorAll('.booking-opt');
+        checkboxes.forEach(item => {
+            if (item.checked) {
+                selectedServices.push(item.getAttribute('data-name'));
+                total += parseInt(item.value);
+            }
+        });
+
+        // Get Selected Date from the newly generated radios
+        const dayRadios = document.querySelectorAll('input[name="booking-day"]');
+        dayRadios.forEach(radio => {
+            if (radio.checked) {
+                selectedFullDate = radio.getAttribute('data-date');
+            }
+        });
+
+        // Update the "Confirmation" Heading
+        const displayHeader = document.getElementById('display-date');
+        if (selectedFullDate) {
+            displayHeader.innerText = `Booking for: ${selectedFullDate}`;
+        }
+
+        // Update the Modal Summary Input
+        const summaryInput = document.getElementById('orderSummaryDisplay');
+        if (summaryInput) {
+            let summaryText = "";
+            if (selectedFullDate) summaryText += `${selectedFullDate} | `;
+            summaryText += selectedServices.length > 0 ? `${selectedServices.join(', ')} — £${total}` : "No services selected";
+            summaryInput.value = summaryText;
+        }
+    }
+
+    // 3. MODAL & FORM LOGIC
+    const modal = document.getElementById("checkoutModal");
+    const checkoutSection = document.getElementById("checkoutFormSection");
+    const successSection = document.getElementById("successMessage");
+    const errorMsg = document.getElementById("errorMessage");
+    const paymentForm = document.getElementById("payment-form");
+
+    const openBtn = document.getElementById("openCheckout");
+    if (openBtn) {
+        openBtn.onclick = () => {
+            modal.style.display = "block";
+            checkoutSection.style.display = "block";
+            successSection.style.display = "none";
+            if(errorMsg) errorMsg.style.display = "none";
+            updateSummary(); // Refresh summary when opening
+        };
+    }
+
+    const closeBtn = document.querySelector(".close-btn");
+    if (closeBtn) {
+        closeBtn.onclick = () => { modal.style.display = "none"; };
+    }
+
+    function closeModal() { modal.style.display = "none"; }
+
+    paymentForm.onsubmit = (e) => {
+        e.preventDefault();
+        const cardInput = document.getElementById("cardNumber").value;
+        const isValid = /^\d{16}$/.test(cardInput);
+
+        if (isValid) {
+            errorMsg.style.display = "none";
+            checkoutSection.style.display = "none";
+            successSection.style.display = "block";
+        } else {
+            errorMsg.style.display = "block";
+        }
+    };
+
+    // 4. INITIALISE
+    // Add listeners to checkboxes (the calendar radios get theirs from renderCalendar)
+    document.querySelectorAll('.booking-opt').forEach(box => {
+        box.addEventListener('change', updateSummary);
+    });
+
+    renderCalendar();
+</script>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+	
+<footer class="text-white pt-5 pb-4 mt-5 shadow-lg" style="background-color: #c67c00;">
+    <div class="container">
+        <div class="row text-center text-md-start">
+            
+            <div class="col-md-4 col-lg-3 mx-auto mt-3">
+                <h6 class="text-uppercase mb-4 fw-bold border-bottom border-white pb-2" style="letter-spacing: 2px;">Opening Times</h6>
+                <p class="small mb-1">Fri, Sat, Sun & Mon</p>
+                <p class="fs-5 fw-bold">10:00 AM – 4:00 PM</p>
+                <p class="small opacity-75 mt-2">Closed: Tue, Wed, Thu</p>
+            </div>
+
+            <div class="col-md-3 col-lg-2 mx-auto mt-3">
+                <h6 class="text-uppercase mb-4 fw-bold border-bottom border-white pb-2" style="letter-spacing: 2px;">Support</h6>
+                <p><a href="help page.html" class="text-white text-decoration-none small hover-link">Help Feed (FAQ)</a></p>
+                <p><a href="reviews page.html" class="text-white text-decoration-none small hover-link">Reviews</a></p>
+                <p><a href="contact page.html" class="text-white text-decoration-none small hover-link">Contact Us</a></p>
+            </div>
+
+            <div class="col-md-4 col-lg-3 mx-auto mt-3">
+                <h6 class="text-uppercase mb-4 fw-bold border-bottom border-white pb-2" style="letter-spacing: 2px;">Visit Us</h6>
+                <p class="small mb-1">Clayhill Vineyard</p>
+                <p class="small">Latchingdon, Chelmsford CM3 6HF</p>
+                <div class="mt-3">
+                    <a href="#" class="text-white me-3 fs-4"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="mb-4 mt-4 bg-white opacity-25">
+
+
+        <div class="row">
+            <div class="col-12 text-center">
+                <p class="small opacity-75">© 2026 Clayhill Vineyard | All Rights Reserved</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .hover-link:hover {
+        text-decoration: underline !important;
+        opacity: 0.8;
+    }
+</style>
+
+<style>
+    .row-cols-7 > * { flex: 0 0 14.285%; max-width: 14.285%; } 
+    .day-box { height: 80px; cursor: pointer; transition: 0.2s; border: 1px solid #333; }
+    .day-box:hover:not(.booked) { background: #c67c00 !important; color: #000; }
+    .booked { background: #222 !important; color: #555 !important; cursor: not-allowed; opacity: 0.5; }
+    .selected { border: 2px solid #c67c00 !important; background: #333 !important; }
+</style>
+</body>
+</html>

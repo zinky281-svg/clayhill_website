@@ -1,0 +1,200 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untitled Document</title>
+<link href="css/bootstrap-5.3.8.css" rel="stylesheet" type="text/css">
+	<style type="text/css">
+body,td,th {
+	color: #FFFFFF;
+}
+body {
+	background-color: #000000;
+	background-image: url(images/Black.png);
+}
+		.navbar {
+		    background-color: #c67c00 !important;
+		    background-image: none;
+		    width: 100%
+	        padding: 15px 0;
+		}
+		.nav-link {
+			color: #000000;
+			font-weight: normal;
+			transition: color 0.3s ease;
+			text-decoration: none;
+			background-color: #c67c00;
+			padding: 5PX 10PX;
+		}
+		.nav-link:hover {
+			color: #FFFFFF;
+			font-weight: bold;
+			background-color: #c67c00;
+		}
+		.navbar-nav .nav-link.active {
+    color: #ffffff !important;   /* Makes the text white */
+    font-weight: 800 !important; /* Makes it extra bold */
+    background-color: transparent !important;
+		}
+</style>
+<script type="text/javascript">
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+</script>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm py-3 sticky-top">
+  <div class="container-fluid px-4">
+    
+    <!-- 1. LOGO: Far Left -->
+    <a class="navbar-brand d-flex align-items-center" href="website.html">
+      <img src="images/logo.png" width="120" height="auto" alt="Logo" style="background: black; padding: 10px; border-radius: 8px;">
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- 2. LINKS & ICONS CONTAINER -->
+    <div class="collapse navbar-collapse" id="navContent">
+      
+      <!-- 'me-auto' pushes the links to the left and pushes the icons to the right -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-uppercase fw-bold" style="gap: 30px; letter-spacing: 1px; padding-left: 20px;">
+        <li class="nav-item"><a class="nav-link" href="website.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about page.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop page.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="cafe page.html">Cafe</a></li>
+        <li class="nav-item"><a class="nav-link" href="bookings page.html">Bookings</a></li>
+      </ul>
+
+      <!-- 3. ICONS: Stay on the Far Right -->
+      <div class="d-flex align-items-center gap-4">
+        <a href="favourites page.html" class="text-danger" title="Favourites">
+          <svg xmlns="http://www.w3.org" width="24" height="24" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+            <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15"/>
+          </svg>
+        </a>
+        <a href="cart page.html" class="text-dark" title="Cart">
+          <svg xmlns="http://www.w3.org" width="24" height="24" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+<script src="js/popper-2.11.8.min.js"></script>
+<script src="js/bootstrap-5.3.8.js"></script>
+	<center>
+	 <h2> About Us&nbsp;</h2> 
+	 <div class="container my-5">
+  <div class="row">
+
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 bg-dark text-white border-0 shadow">
+        <img src="images/abouts - people.21.png" class="card-img-top img-fluid" alt="The Symons family">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold">People</h5>
+          <p class="card-text opacity-75">Clayhill Vineyard's success is a collaborative achievement led by the Symons family, who transformed their Dengie Peninsula site from a 2006 planting of 10 acres into a prestigious destination within the Crouch Valley wine region. Owners Dale and Victoria Symons spearheaded the vineyard's development, with Dale leveraging his agricultural background to produce high-quality Pinot Noir and Chardonnay that supplied inaugural releases for top producers like Blackbook Winery. The business has remained a family-run enterprise, with children Drew and Emily involved since its inception and Lizzy assisting with modern winemaking and tastings.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 bg-dark text-white border-0 shadow">
+        <img src="images/abouts - products.21.png" class="card-img-top img-fluid" alt="Estate-grown wines">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold">Products</h5>
+          <p class="card-text opacity-75">Clayhill Vineyard's success is driven by its award-winning, estate-grown English still and sparkling wines, including Chardonnay, Pinot Noir, Bacchus, and Auxerrois. Their portfolio, produced in their on-site winery, features the "Trials of the Red" sparkling red, “Decimes” and “Messenger” sparkling whites, various rosé wines, as well as apple juice and Brandy Hole Essex brandy.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 bg-dark text-white border-0 shadow">
+        <img src="images/abouts - events.21.png" class="card-img-top img-fluid" alt="Vineyard events">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold">Events</h5>
+          <p class="card-text opacity-75">Clayhill Vineyard's success is driven by a diverse schedule of experiential events that highlight their Crouch Valley views and local wine, including themed "Sip and Paint" workshops, "Pottery and Pinot" nights, and seasonal,, foodie-focused gatherings like Mother's Day floristry. Their events often feature pairings with local, award-winning cheeses, alongside structured, in-house sommelier-led wine and cheese nights.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+	  <h2>&nbsp;</h2>
+		<h2>Here's how to find us :</h2>
+		<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2475.2822985432317!2d0.7397484!3d51.654667599999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8df93e7ac0275%3A0x2929dcd274e49262!2sClayhill%20Vineyard!5e0!3m2!1sen!2suk!4v1770214356889!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+		<h2>&nbsp;</h2>
+<footer class="text-white pt-5 pb-4 mt-5 shadow-lg" style="background-color: #c67c00;">
+    <div class="container">
+        <div class="row text-center text-md-start">
+            
+            <div class="col-md-4 col-lg-3 mx-auto mt-3">
+                <h6 class="text-uppercase mb-4 fw-bold border-bottom border-white pb-2" style="letter-spacing: 2px;">Opening Times</h6>
+                <p class="small mb-1">Fri, Sat, Sun & Mon</p>
+                <p class="fs-5 fw-bold">10:00 AM – 4:00 PM</p>
+                <p class="small opacity-75 mt-2">Closed: Tue, Wed, Thu</p>
+            </div>
+
+            <div class="col-md-3 col-lg-2 mx-auto mt-3">
+                <h6 class="text-uppercase mb-4 fw-bold border-bottom border-white pb-2" style="letter-spacing: 2px;">Support</h6>
+                <p><a href="help page.html" class="text-white text-decoration-none small hover-link">Help Feed (FAQ)</a></p>
+                <p><a href="reviews page.html" class="text-white text-decoration-none small hover-link">Reviews</a></p>
+                <p><a href="contact page.html" class="text-white text-decoration-none small hover-link">Contact Us</a></p>
+            </div>
+
+            <div class="col-md-4 col-lg-3 mx-auto mt-3">
+                <h6 class="text-uppercase mb-4 fw-bold border-bottom border-white pb-2" style="letter-spacing: 2px;">Visit Us</h6>
+                <p class="small mb-1">Clayhill Vineyard</p>
+                <p class="small">Latchingdon, Chelmsford CM3 6HF</p>
+                <div class="mt-3">
+                    <a href="#" class="text-white me-3 fs-4"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="mb-4 mt-4 bg-white opacity-25">
+
+        <div class="row">
+            <div class="col-12 text-center">
+                <p class="small opacity-75">© 2026 Clayhill Vineyard | All Rights Reserved</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .hover-link:hover {
+        text-decoration: underline !important;
+        opacity: 0.8;
+    }
+</style>
+
+</body>
+</html>

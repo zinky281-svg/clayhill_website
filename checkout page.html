@@ -1,0 +1,463 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untitled Document</title>
+<link href="css/bootstrap-5.3.8.css" rel="stylesheet" type="text/css">
+	<style type="text/css">
+body,td,th {
+	color: #FFFFFF;
+}
+body {
+	background-color: #000000;
+	background-image: url(images/Black.png);
+}
+		.navbar {
+		    background-color: #c67c00 !important;
+		    background-image: none;
+		    width: 100%
+	        padding: 15px 0;
+		}
+		.nav-link {
+			color: #000000;
+			font-weight: normal;
+			transition: color 0.3s ease;
+			text-decoration: none;
+			background-color: #c67c00;
+			padding: 5PX 10PX;
+		}
+		.nav-link:hover {
+			color: #FFFFFF;
+			font-weight: bold;
+			background-color: #c67c00;
+		}
+.search-container 
+	{display: flex;
+	 width: 100%;
+	 max-width: none;
+	 margin: auto;
+	}
+	.search-input {
+		flex-grow: 1;
+		padding: 12px 20px;
+		font-size: 14px;
+		border: 2px solid #000000;
+		border-radius: 25px 0 0 25px;
+		outline: none;
+	}	
+	.search-button {
+		padding: 12px 25px;
+		background-color: #000000;
+		color: #A67C00;
+		border: #A67C00;
+		border-radius 0 25px 25px 0;
+		cursor: pointer;
+		font-weight: bold
+	}
+	.search-button:hover {
+		background-color: #000000;
+	}
+		.product-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 20px;
+			padding: 20px;
+		}
+		@media (max-width: 768px) {
+			.product-grid {
+				grid-template-columns: (2, 1fr);
+			}
+		}
+		@media (max-width: 480px) {
+			.product-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+		.product-card {
+			position: relative;
+			width: 300px;
+			border: 1px solid #000000;
+			padding: 15px;
+			text-align: center;
+			background-color: 
+		}
+		.heart-icon {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			cursor: pointer;
+			color: #AFAFAF;
+			transition: color 0.3s;
+		}
+		.heart-icon.active {
+			color: #B70000;
+		}
+		.cart-btn.added {
+			background-color: #CB9700;
+			color: white;
+		}
+		.btn-group {
+    display: flex;
+    width: 100%;
+}
+.btn-group .btn {
+    flex: 1; 
+}
+		.btn-group .btn {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    font-family: 'Your Font', sans-serif !important;
+    font-size: 15px;
+}
+
+.btn-group .btn {
+    transition: all 0.3s ease;
+}
+.btn-group .btn:hover {
+    background-color: #694e00 !important; 
+    color: #ffffff !important;            
+    font-weight: bold;                   
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+		.image-text {
+			display: flex;
+			align-items: center;
+			gap: 15px;
+		}
+		.image-text img {
+			width: 120px;
+			height: auto;
+		}
+  /* Design Variables */
+        :root {
+            --brand-gold: #c67c00;
+            --bg-black: #000000;
+            --input-bg: #1a1a1a;
+            --text-white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .checkout-container {
+            max-width: 900px;
+            margin: auto;
+            background: #0a0a0a;
+            padding: 25px;
+            border: 1px solid #333;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: var(--brand-gold);
+            border-bottom: 1px solid var(--brand-gold);
+            padding-bottom: 10px;
+        }
+
+        /* Responsive Flexbox Layout */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 300px; /* Forces stack on narrow screens */
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--brand-gold);
+            font-size: 14px;
+        }
+
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            background: var(--input-bg);
+            color: white;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: var(--brand-gold);
+            outline: none;
+        }
+
+        .btn-submit {
+            background-color: var(--brand-gold);
+            color: black;
+            padding: 15px;
+            width: 100%;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #e59400;
+        }
+</style>
+<script type="text/javascript">
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+</script>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm py-3 sticky-top">
+  <div class="container-fluid px-4">
+    
+    <!-- 1. LOGO: Far Left -->
+    <a class="navbar-brand d-flex align-items-center" href="website.html">
+      <img src="images/logo.png" width="120" height="auto" alt="Logo" style="background: black; padding: 10px; border-radius: 8px;">
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- 2. LINKS & ICONS CONTAINER -->
+    <div class="collapse navbar-collapse" id="navContent">
+      
+      <!-- 'me-auto' pushes the links to the left and pushes the icons to the right -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-uppercase fw-bold" style="gap: 30px; letter-spacing: 1px; padding-left: 20px;">
+        <li class="nav-item"><a class="nav-link" href="website.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about page.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop page.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="cafe page.html">Cafe</a></li>
+        <li class="nav-item"><a class="nav-link" href="bookings page.html">Bookings</a></li>
+      </ul>
+
+      <!-- 3. ICONS: Stay on the Far Right -->
+      <div class="d-flex align-items-center gap-4">
+        <a href="favourites page.html" class="text-danger" title="Favourites">
+          <svg xmlns="http://www.w3.org" width="24" height="24" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+            <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15"/>
+          </svg>
+        </a>
+        <a href="cart page.html" class="text-dark" title="Cart">
+          <svg xmlns="http://www.w3.org" width="24" height="24" fill="currentColor" class="bi bi-cart3" viewBox="0 0 16 16">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+<h6>&nbsp;</h6>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root { --brand-gold: #c67c00; --bg-black: #000; --panel-bg: #0a0a0a; --text-white: #fff; }
+        body { background: var(--bg-black); color: var(--text-white); font-family: sans-serif; margin: 0; padding: 20px; }
+        .checkout-wrapper { max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; gap: 20px; }
+        
+        /* Layout Sections */
+        .form-section { flex: 2; min-width: 350px; background: var(--panel-bg); padding: 25px; border: 1px solid #333; border-radius: 8px; }
+        .summary-section { flex: 1; min-width: 300px; background: #111; padding: 25px; border-radius: 8px; height: fit-content; border: 1px solid var(--brand-gold); }
+
+        h2, h3 { color: var(--brand-gold); margin-top: 0; }
+        .row { display: flex; gap: 15px; flex-wrap: wrap; }
+        .col { flex: 1; min-width: 140px; }
+
+        /* Inputs & Form */
+        label { display: block; margin: 10px 0 5px; color: var(--brand-gold); font-size: 13px; }
+        input { width: 100%; padding: 12px; border: 1px solid #444; background: #1a1a1a; color: white; border-radius: 4px; box-sizing: border-box; }
+        
+        /* Payment Grid */
+        .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0; }
+        .pay-opt { border: 1px solid #444; padding: 10px; text-align: center; cursor: pointer; border-radius: 4px; transition: 0.3s; }
+        .pay-opt:hover, .pay-opt.active { border-color: var(--brand-gold); background: #1a1a1a; }
+        .pay-opt input { display: none; }
+
+        /* Summary Styling */
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .total { border-top: 1px solid #444; padding-top: 10px; font-weight: bold; font-size: 20px; color: var(--brand-gold); }
+        .btn-pay { background: var(--brand-gold); color: #000; width: 100%; padding: 15px; border: none; border-radius: 4px; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 20px; }
+
+        /* Modal / Pop-up */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: #111; padding: 40px; border: 2px solid var(--brand-gold); border-radius: 10px; text-align: center; max-width: 400px; }
+        .close-btn { background: var(--brand-gold); border: none; padding: 10px 20px; margin-top: 20px; cursor: pointer; }
+    </style>
+
+
+<div class="checkout-wrapper">
+    <!-- Main Form Area -->
+    <div class="form-section">
+        <h2>Payment</h2>
+        <form id="checkoutForm" onsubmit="handleCheckout(event)">
+            <label>Full Name</label>
+            <input type="text" placeholder="John Doe" required>
+            
+            <label>Payment Method</label>
+            <div class="payment-options">
+                <label class="pay-opt"><input type="radio" name="pay" required> Visa / Card</label>
+                <label class="pay-opt"><input type="radio" name="pay"> PayPal</label>
+                <label class="pay-opt"><input type="radio" name="pay"> Klarna</label>
+                <label class="pay-opt"><input type="radio" name="pay"> Google Pay</label>
+            </div>
+
+            <div id="cardDetails">
+                <label>Card Number</label>
+                <input type="text" placeholder="0000 0000 0000 0000">
+                <div class="row">
+                    <div class="col"><label>Expiry</label><input type="text" placeholder="MM/YY"></div>
+                    <div class="col"><label>CVV</label><input type="text" placeholder="123"></div>
+                </div>
+            </div>
+
+            <h3>Voucher Code</h3>
+            <div class="row">
+                <div style="flex: 2;"><input type="text" placeholder="Enter code"></div>
+                <div style="flex: 1;"><button type="button" class="btn-pay" style="margin:0; padding:11px;">Apply</button></div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="summary-section">
+    <h3>Order Summary</h3>
+    
+    <!-- 1. This is where your actual wine list will appear -->
+    <div id="checkout-list"></div>
+
+    <div class="summary-item">
+        <span>Shipping</span> 
+        <span>£4.99</span>
+    </div>
+    
+    <div class="summary-item">
+        <span>Discount</span> 
+        <span id="discount-amount" style="color: #75BD57;">-£0.00</span>
+    </div>
+
+    <!-- 2. This is the Final Total (Basket + Shipping) -->
+    <div class="summary-item total">
+        <span>Total</span> 
+        <span id="final-total">£0.00</span>
+    </div>
+    
+    <button type="submit" form="checkoutForm" class="btn-pay">CHECKOUT NOW</button>
+</div>
+
+
+<div id="successModal" class="modal-overlay">
+    <div class="modal-content">
+        <h2 style="font-size: 40px;">✔</h2>
+        <h3>Payment Successful!</h3>
+        <p>Your order has been placed. A confirmation email is on its way.</p>
+
+        <a href="shop page.html" style="text-decoration: none;">
+            <button class="close-btn">Back to Shop</button>
+        </a>
+    </div>
+</div>
+
+
+<script>
+
+    function handleCheckout(event) {
+        event.preventDefault(); // Stops the page from reloading/changing
+        document.getElementById('successModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('successModal').style.display = 'none';
+        // Optionally: window.location.href = 'index.html';
+    }
+
+    // Visual highlight for payment selection
+    const opts = document.querySelectorAll('.pay-opt');
+    opts.forEach(opt => {
+        opt.addEventListener('click', () => {
+            opts.forEach(o => o.classList.remove('active'));
+            opt.classList.add('active');
+        });
+    });
+	
+function loadCheckoutSummary() {
+    const listArea = document.getElementById('checkout-list');
+    const totalArea = document.getElementById('final-total');
+    const shipping = 4.99; // Your shipping cost
+
+    // 1. Get the basket
+    let basket = JSON.parse(localStorage.getItem('myStoreBasket')) || [];
+    
+    let listHtml = "";
+    let basketTotal = 0;
+
+    // 2. Loop through items to create the summary list
+    basket.forEach((item) => {
+        let itemTotal = item.price * item.quantity;
+        basketTotal += itemTotal;
+        
+        listHtml += `
+            <div class="summary-item">
+                <span>${item.name} (x${item.quantity})</span>
+                <span>£${itemTotal.toFixed(2)}</span>
+            </div>`;
+    });
+
+    // 3. Update the page
+    listArea.innerHTML = listHtml || "<p>Your basket is empty</p>";
+    
+    // Final Math: Basket Total + Shipping
+    let finalAmount = basketTotal + shipping;
+    
+    // If the basket is empty, the total should be 0, not just shipping
+    if (basket.length === 0) {
+        totalArea.innerText = "£0.00";
+    } else {
+        totalArea.innerText = "£" + finalAmount.toFixed(2);
+    }
+}
+
+// Run this when the checkout page opens
+window.onload = loadCheckoutSummary;
+
+</script>
+
+</body>
+</html>
